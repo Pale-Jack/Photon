@@ -99,9 +99,8 @@ function ActionButton:InitializeButton()
 	self:SetScript("OnAttributeChanged", function(_, name, value) self:OnAttributeChanged(name, value) end)
 	self:SetScript("OnEnter", function() self:UpdateTooltip() end)
 	self:SetScript("OnLeave", function() GameTooltip:Hide() end)
-
-	self:SetAttribute("overrideID_Offset", 204)
-	self:SetAttribute("vehicleID_Offset", 180)
+	self:SetAttribute("overrideID_Offset", GetOverrideBarIndex and (GetOverrideBarIndex() - 1) * 12 or 204)
+	self:SetAttribute("vehicleID_Offset", GetVehicleBarIndex and (GetVehicleBarIndex() - 1) * 12 or 180)
 	self:SetAttribute("dragonridingID_Offset", 120)
 
 	--This is so that hotkeypri works properly with priority/locked buttons
