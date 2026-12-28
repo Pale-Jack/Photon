@@ -1331,7 +1331,7 @@ function Button:UpdateActionStatus()
 	local name
 
 	if self.actionID then
-		if IsCurrentAction(self.actionID) or IsAutoRepeatAction(self.actionID) then
+		if self:HasAction() and (IsCurrentAction(self.actionID) or IsAutoRepeatAction(self.actionID)) then
 			self:SetChecked(true)
 		else
 			self:SetChecked(false)

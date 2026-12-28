@@ -731,17 +731,21 @@ L["WhatsNew_Text"] = [[
 Welcome to Photon 1.2!
 Please post any bugs and suggestions on Curse or github.com/rhean/Photon
 
-New in 1.2.1:
+New in 1.2.2:
 Fixes and Tweaks
-- #show will work again.
-- Rogues no longer have a Melee state along with stealth. Default will be used for everything non-stealth.
-- Rogues' Vanish and Shadow Dance states fall back on Stealth instead of Default.
-- Rogues' states that are not in the active flavour
+- Vehicle and override bars show their abilities.
+- Empty buttons on vehicle bars are no longer highlighted.
 ]]
 L["WhatsNew_ShowOlder"] = "Show Older Changes"
 L["WhatsNew_HideOlder"] = "Hide Older Changes"
 
 L["WhatsNew_Older"] = [[
+New in 1.2.1:
+- #show will work again.
+- Rogues no longer have a Melee state along with stealth. Default will be used for everything non-stealth.
+- Rogues' Vanish and Shadow Dance states fall back on Stealth instead of Default.
+- Rogues' states that are not in the active flavour
+
 New in 1.2.0:
 - Toggleable abilities now work the way Blizzard made them. Forms, stances and other persistent abilities work as toggle buttons, and abilities that can be cancelled early, like Ice Block, are cancelled by pressing the button a second time. The one difference: persistent abilities keep their own icon, highlighted while active, instead of the cancel icon.
 - Transmog outfits can be dragged onto bars. A locked outfit shows a padlock. Locking an outfit from a Photon button isn't available.
