@@ -1,3 +1,9 @@
+## 1.2.2
+
+### Fixes and Tweaks
+- Vehicle and override bars show their abilities.
+- Empty buttons on vehicle bars are no longer highlighted.
+
 ## 1.2.1
 
 ### Fixes and Tweaks
