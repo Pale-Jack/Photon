@@ -20,11 +20,32 @@ local function disableBarFrame(frame)
 	end
 end
 
---Blizzards editmode triggers a error message when trying to move bars in combat
+-- Keep Edit Mode bars hidden using proper methods while not repeatedly polling, and thus triggering
+-- layout updates for other addon's bars that could be affected by these calls.
+local editModeHideHandler
+local hiddenEditModeFrames = {}
 local function disableEditModeFrame(frame)
 	if frame then
 		frame:UnregisterAllEvents()
-		RegisterAttributeDriver(frame, "state-visibility", "hide")
+		if not hiddenEditModeFrames[frame] then
+			editModeHideHandler = editModeHideHandler or CreateFrame("Frame", nil, nil, "SecureHandlerBaseTemplate")
+			-- Preserve the existing OnShow script, then hide through the secure
+			-- frame handle. Its native Hide does not invoke Edit Mode's layout.
+			SecureHandlerWrapScript(frame, "OnShow", editModeHideHandler,
+				"return true, true", "self:Hide()")
+			hiddenEditModeFrames[frame] = true
+		end
+		-- A polling visibility driver repeatedly invokes Edit Mode's Hide
+		-- override, resetting other bar addon's layouts even when hidden, so
+                -- we make sure that isn't the case here.
+		UnregisterAttributeDriver(frame, "state-visibility")
+		frame:Hide()
+		if frame.HideBase then
+			-- Apply the native hide once as well, even if Edit Mode currently
+			-- forces visibility. Leave the original Hide method intact.
+			frame:HideBase()
+		end
+		frame:SetAttribute("statehidden", true)
 		frame:SetAlpha(0)
 	end
 end
