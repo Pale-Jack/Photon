@@ -20,8 +20,7 @@ local function disableBarFrame(frame)
 	end
 end
 
--- Keep Edit Mode bars hidden using proper methods while not repeatedly polling, and thus triggering
--- layout updates for other addon's bars that could be affected by these calls.
+-- Keep Edit Mode bars hidden without replacing their visibility methods.
 local editModeHideHandler
 local hiddenEditModeFrames = {}
 local function disableEditModeFrame(frame)
@@ -36,8 +35,7 @@ local function disableEditModeFrame(frame)
 			hiddenEditModeFrames[frame] = true
 		end
 		-- A polling visibility driver repeatedly invokes Edit Mode's Hide
-		-- override, resetting other bar addon's layouts even when hidden, so
-                -- we make sure that isn't the case here.
+		-- override, resetting Ellesmere's cooldown layout even when hidden.
 		UnregisterAttributeDriver(frame, "state-visibility")
 		frame:Hide()
 		if frame.HideBase then
@@ -68,6 +66,12 @@ end
 function Photon:HideBlizzardUI(profileDatabase)
 	--profileDatabase is still the old profile until the reload, see Photon:RefreshConfig. what's hidden now stays so
 	if Photon.pendingReload then
+		return
+	end
+	-- World-entry callbacks can run during combat. Defer all protected
+	-- frame changes through the existing out-of-combat retry handler.
+	if InCombatLockdown() then
+		Photon:RehideBlizzardUI()
 		return
 	end
 	local blizzBars = profileDatabase.blizzBars
