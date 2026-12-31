@@ -20,7 +20,8 @@ local function disableBarFrame(frame)
 	end
 end
 
--- Keep Edit Mode bars hidden without replacing their visibility methods.
+-- Keep Edit Mode bars hidden using proper methods while not repeatedly polling, and thus triggering
+-- layout updates for other addon's bars that could be affected by these calls.
 local editModeHideHandler
 local hiddenEditModeFrames = {}
 local function disableEditModeFrame(frame)
@@ -35,7 +36,8 @@ local function disableEditModeFrame(frame)
 			hiddenEditModeFrames[frame] = true
 		end
 		-- A polling visibility driver repeatedly invokes Edit Mode's Hide
-		-- override, resetting Ellesmere's cooldown layout even when hidden.
+		-- override, resetting other bar addon's layouts even when hidden, so
+		-- we make sure that isn't the case here.
 		UnregisterAttributeDriver(frame, "state-visibility")
 		frame:Hide()
 		if frame.HideBase then
